@@ -1,7 +1,7 @@
 {
   "name": "plassist",
   "displayName": "Plassist",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "description": "Plassist zeichnet mit Claude die Pläne eines Schweizer Architekturbüros direkt in Archicad: Grundrisse, Schnitte, Ansichten und Details nach SIA 400, mit Vorschau und Freigabe vor jeder Änderung.",
   "author": {
     "name": "NKE GmbH",
@@ -12,10 +12,22 @@
   "keywords": [
     "archicad",
     "architektur",
+    "architecture",
     "sia-400",
     "schweiz",
+    "switzerland",
     "werkplan",
-    "bim"
+    "baugesuch",
+    "bemassung",
+    "planung",
+    "automatisiertes-zeichnen",
+    "cad-automation",
+    "bim",
+    "bauplanung",
+    "grundriss",
+    "schnitt",
+    "ansicht",
+    "detail"
   ],
   "icon": "./.claude-plugin/icon.png",
   "supportUrl": "https://plassist.ch",
