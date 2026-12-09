@@ -1,9 +1,9 @@
 ---
 name: plassist-details
-description: Fester Ablauf für Details 1:10 in Archicad mit Plassist, zuerst für Fensterdetails (Vertikal- und Horizontalschnitt). Verwenden bei «Detail», «Fensterdetail», «Anschlussdetail», «Detail 1:10», «Brüstung/Sturz/Leibung zeichnen».
+description: Fester Ablauf für Details 1:10 in Archicad mit Plassist, für jede Detailart (Fenster, Sockel, Traufe, Ortgang, Treppe, Balkon, Dachfenster, Anschlüsse) mit dem Werkzeug detail_zeichnen. Verwenden bei «Detail», «Fensterdetail», «Anschlussdetail», «Detail 1:10», «Brüstung/Sturz/Leibung zeichnen».
 ---
 
-# Plassist: Details 1:10, zuerst Fensterdetails
+# Plassist: Details 1:10 (alle Detailarten)
 
 Ein Detail ist Werkplan-Arbeit, keine Skizze. Es muss baubar und fachlich richtig sein. Plassist zeichnet ein Detail darum nie aus dem Stand, sondern immer nach diesem Ablauf. Zuerst den Skill `plassist-arbeitsweise` lesen, dazu `planregeln_lesen` Abschnitte «Fenster» und «Details 1:10».
 
@@ -60,8 +60,13 @@ Jeder Punkt muss im Detail sichtbar und richtig sein. Was fehlt, nicht weglassen
 
 ## 3. Vorschau, Freigabe, Zeichnen, Prüfen
 
-1. **Vorschau als Bild** (PNG) mit allen Schichten, Massen und Beschriftungen. Darunter die Prüfliste aus Abschnitt 2 mit Haken oder «offen». Nichts in Archicad schreiben.
-2. Nach der Freigabe ins Arbeitsblatt zeichnen (`sitzung=` mitgeben).
+Gezeichnet wird immer mit dem Werkzeug **`detail_zeichnen`**, nie mit rohen Befehlen. Es legt das Arbeitsblatt an, setzt 1:10, nimmt die Baustoffe des Projekts (Dämmung quer zur Schicht), die Strichstärken und Ebenen nach den Planregeln, Etiketten, Aufbau-Blöcke, Ketten und Höhenkoten.
+- Bauteile mit Aufbau (Wand, Decke, Dach, Boden) als `bauteile` angeben: Name des Mehrschicht-Aufbaus im Projekt (Schichten und Dicken kommen aus dem Modell) oder die Schichten selbst, dazu Aussen- bzw. Oberfläche (`von`, `bis`) und die Seite der Schichten. Das Werkzeug macht daraus Schraffuren, Aufbau-Block und Schichtkette.
+- Alles andere (Rahmen, Glas, Bleche, Profile, Erdreich, Fundament) als `flaechen` und `linien`, Rundungen als `boegen`.
+- ±0.00 auf y = 0 legen, dann stimmen die Höhenkoten.
+
+1. **Vorschau:** `detail_zeichnen` ohne `bestaetigt`. Es liefert ein Bild und Prüfhinweise (Zeiger kreuzen, Texte in Schraffuren, fehlende Masse oder Koten). Bild und Prüfliste aus Abschnitt 2 mit Haken oder «offen» dem Nutzer zeigen. Hinweise zuerst beheben.
+2. Nach der Freigabe `detail_zeichnen` mit `bestaetigt=true` (`sitzung=` mitgeben). Ein zweiter Lauf meldet «nichts zu tun», weil das Arbeitsblatt dann da ist.
 3. **Zurücklesen** und mit der Vorschau vergleichen, `plangrafik_pruefen` mit massstab=10, Bild mit `fenster_als_bild` (voller Dateiname `.png`).
 4. Die Prüfliste nochmals am fertigen Bild durchgehen und dem Nutzer melden, was offen oder angenommen ist.
 5. Nicht speichern, bis der Nutzer es sagt.
@@ -70,4 +75,4 @@ Jeder Punkt muss im Detail sichtbar und richtig sein. Was fehlt, nicht weglassen
 
 - Herstellerprofile (Rahmen, Storen) sind schematisch. Für die Ausführung gelten die Herstellerdetails.
 - Ohne Wandaufbau im Modell und ohne Angaben des Nutzers kein Detail zeichnen, sondern nachfragen.
-- Andere Details (Küche, Möbel, Sockel, Dachrand) nach dem gleichen Muster: zuerst Auftrag klären mit den Angaben aus dem Lexikon, dann Vorschau. Für Küchen- und Möbelpläne braucht es Fronten, Masse und Geräteliste vom Nutzer.
+- Andere Details (Sockel, Traufe, Ortgang, Treppe, Balkon, Dachfenster, Wand- und Deckenanschluss) nach dem gleichen Muster: zuerst Auftrag klären mit den Angaben aus dem Modell und dem Lexikon (`lexikon_suchen`), dann Vorschau mit `detail_zeichnen`. Die Prüfliste sinngemäss: Abdichtungen mit Hochzug, Tropfkanten, Gefälle, Lüftungswege, Befestigungen, Wärmebrücken. Für Küchen- und Möbelpläne braucht es Fronten, Masse und Geräteliste vom Nutzer.

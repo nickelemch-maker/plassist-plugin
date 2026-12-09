@@ -41,6 +41,19 @@ So vorgehen:
 
 Nach der Arbeit `archicad_sperre(aktion="freigeben")`.
 
+## Werkplan 1:50: fester Ablauf mit Abnahme
+
+Für Grundriss, Schnitt, Ansicht und Blatt immer gleich (`planregeln_lesen("Werkplan 1:50: Abnahme")`):
+
+1. Auftrag klären (siehe oben).
+2. Modell prüfen, bevor beschriftet wird (`grundriss_plausibilitaet`, im Schnitt Decken, Treppen, Dach).
+3. Den gespeicherten Ausschnitt 1:50 verwenden, nicht das Fenster, wie es gerade steht. Stimmt der Massstab nicht, aufhören und fragen.
+4. Zeichnen mit dem Werkzeug der Planart (`grundriss_werkplan`, `schnitte_beschriften`, `ansichten_beschriften`, `ansichten_rohbau`) nach den fünf Schritten oben.
+5. **Abnahme** mit `werkplan_pruefen` (planart grundriss mit Geschoss, schnitt, ansicht). Sie ändert nichts und meldet je Punkt «erfüllt», «fehlt», «bitte ansehen», «nicht geprüft» oder «Blick des Planers». Sie bringt je Ausschnitt ein Bild des Plans mit und die Liste «am_bild_pruefen»: diese Punkte am Bild durchgehen und «verdächtig: … (Ort)» melden. Masse nie aus dem Bild lesen; «unauffällig» ist nicht «erfüllt». Was ein Werkzeug setzen kann, nach Vorschau und Ja ergänzen, dann die Abnahme nochmals laufen lassen. Was ein Entscheid ist (Apparate, Küche, Beläge, Lage der Schnitte), den Nutzer fragen.
+6. Blatt: Layout, Plankopf (`plankopf_ausfuellen`), dann `werkplan_pruefen(planart="blatt", ausschnitte=[Nummer des Layouts])`. Mit dem Layout in `ausschnitte` (höchstens zwei) kommt das ganze Blatt als Bild mit, fein genug für kleine Texte: die Liste «am_bild_pruefen» durchgehen (Plankopf, Titel, Nordpfeil, Überlappungen, abgeschnittene Zeichnungen). Das ist der Schlussblick, bevor der Plan zum Planer geht.
+
+Dem Nutzer das Ergebnis der Abnahme kurz zeigen: zuerst was fehlt, dann was er ansehen soll. «Nicht geprüft» nie als erledigt darstellen.
+
 ## Grundsätze
 
 - Nur ändern, was der Auftrag verlangt. Was der Nutzer von Hand verschoben hat, bleibt liegen.

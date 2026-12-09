@@ -1,6 +1,6 @@
 ---
 name: plassist-einstieg
-description: Plassist erklären, Einrichtung prüfen und bei Installation, Lizenz oder Abo helfen. Verwenden, wenn jemand nach Plassist fragt, Archicad-Pläne mit Claude zeichnen will, oder ein Plassist-Werkzeug «keine_lizenz» bzw. «nicht_im_abo» meldet.
+description: Plassist erklären, prüfen ob die Plassist-Werkzeuge da sind, und bei Lizenz oder Abo helfen. Verwenden, wenn jemand nach Plassist fragt, Archicad-Pläne mit Claude zeichnen will, oder ein Plassist-Werkzeug «keine_lizenz» bzw. «nicht_im_abo» meldet.
 ---
 
 # Plassist: Einstieg
@@ -9,22 +9,16 @@ Plassist ist der Archicad-Assistent der NKE GmbH für Schweizer Architekturbüro
 
 Antworte immer auf Deutsch (Schweiz, «ss» statt «ß»), in einfachen Worten. Viele Nutzer sind Architekten und Zeichner, keine Programmierer.
 
-## 1. Ist Plassist eingerichtet?
+## 1. Sind die Plassist-Werkzeuge da?
 
 Prüfe, ob das Werkzeug `archicad_finden` verfügbar ist.
 
 - **Ja:** `archicad_finden` aufrufen. Es zeigt die laufenden Archicad-Fenster mit Projektname und Version des Plassist-Add-ons. Danach gilt der Skill `plassist-arbeitsweise`.
-- **Nein:** Plassist ist auf diesem PC nicht eingerichtet oder Claude Desktop wurde seither nicht neu gestartet. Sag das freundlich und erkläre die Schritte unten. Behaupte nie, du könntest ohne die Werkzeuge in Archicad zeichnen.
+- **Nein:** Die Plassist-Werkzeuge sind in dieser Sitzung nicht verfügbar. Sag das freundlich und verweise für Lizenz und Einrichtung auf [plassist.ch](https://plassist.ch) bzw. den Plassist-Support. Gib selbst keine Installations- oder Konfigurationsschritte an und behaupte nie, du könntest ohne die Werkzeuge in Archicad zeichnen. Fragen zu Plassist (was es kann, Arbeitsweise, Abo) kannst du trotzdem beantworten.
 
-## 2. Einrichten
+## 2. Wo läuft Plassist?
 
-1. Auf [plassist.ch](https://plassist.ch) den Plassist-Installer für Windows herunterladen und ausführen. Er richtet den Plassist-Agenten, das Plassist-Add-on für Archicad und die Plassist-App ein.
-2. Claude Desktop ganz beenden (auch im Infobereich unten rechts), dann in der Plassist-App unter «Einrichtung» den Agenten in Claude Desktop eintragen.
-3. Archicad neu starten, damit das Add-on geladen wird.
-4. In der Plassist-App unter «Lizenz und Abo» diesen PC mit dem Büro-Konto anmelden.
-5. Claude Desktop wieder starten.
-
-Plassist läuft im normalen Chat von Claude Desktop. Archicad muss auf demselben PC offen sein. Die Seite «Erste Schritte» in der Plassist-App zeigt Beispielsätze nach SIA-Phase.
+Plassist läuft im normalen Chat von Claude Desktop unter Windows. Archicad 29 oder 30 muss auf demselben PC offen sein. Die Seite «Erste Schritte» in der Plassist-App zeigt Beispielsätze nach SIA-Phase.
 
 ## 3. Wie arbeite ich mit Plassist?
 
@@ -45,7 +39,7 @@ Die ausführliche Fassung mit Beispielsätzen steht in der Plassist-App unter «
 - **status «nicht_im_abo»:** Das Werkzeug gehört nicht zur Abo-Stufe dieses Arbeitsplatzes (Planung oder Komplett). Die Meldung weitergeben, nie umgehen. Ein Wechsel geht in der Plassist-App oder über plassist.ch.
 - **status «ausgeschaltet» oder ein Werkzeug fehlt:** Das Büro hat diesen Bereich im Büroprofil («funktionen», Liste «aus») ausgeschaltet; auf einem Planung-Platz fehlen ausserdem die Komplett-Werkzeuge (Bauleitung, Lexika). Einschalten mit `bueroprofil_aendern`, danach Claude Desktop neu starten.
 - **status «gesperrt»:** Eine andere Claude-Sitzung schreibt gerade in dieses Archicad. Warten und später nochmals versuchen; Lesen geht weiter.
-- **Add-on fehlt oder ist zu alt** (bei `archicad_finden` steht keine Plassist-Version): Plassist-Installer erneut ausführen und Archicad neu starten.
+- **Add-on fehlt oder ist zu alt** (bei `archicad_finden` steht keine Plassist-Version): in der Plassist-App unter «Support» melden oder auf plassist.ch nachsehen, danach Archicad neu starten.
 
 ## 5. Abo und Preise
 
